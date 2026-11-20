@@ -1,0 +1,34 @@
+{
+  "event_name": "Purchase",
+  "event_time": 1795159436,
+  "event_id": "order_AC1042",
+  "action_source": "website",
+  "event_source_url": "https://acme-coffee.example/checkout/thank-you",
+  "user_data": {
+    "ph": [
+      "6c5c6dd06d2b40c7a662b9823636f2db5bec7e9faf22d605186ebef2a4beb5c6"
+    ],
+    "fn": [
+      "2c9e0a2585dc7406589a3724f0027811506e0f133726303a15d6779d532a2573"
+    ],
+    "country": [
+      "79adb2a2fce5c6ba215fe5f27f532d4e7edbac4b6a5e09e1ef3a08084a904621"
+    ],
+    "external_id": [
+      "d0c203f89d17845bc6932d26bc70561315013905910c6e6fc905534e30b3b44a"
+    ],
+    "client_ip_address": "2001:db8::10",
+    "client_user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)",
+    "fbc": "fb.1.1774000000000.IwAR-example-click-id",
+    "fbp": "fb.1.1774000000000.1234567890"
+  },
+  "custom_data": {
+    "value": 36.0,
+    "currency": "USD",
+    "content_ids": [
+      "starter-bag-250g"
+    ],
+    "content_type": "product",
+    "order_id": "AC1042"
+  }
+}

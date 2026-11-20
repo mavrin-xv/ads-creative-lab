@@ -1,0 +1,10 @@
+advertiser,ad_id,format,angle,offer,hook,first_seen,active,product_in_2s,on_screen_text,notes
+Bean Street,BS-1,founder,freshness,free shipping,We roast on Monday and ship by Wednesday,2026-02-10,yes,yes,yes,same ad in 3 crops
+Bean Street,BS-2,static,price,20% off first bag,20% off your first bag,2026-04-02,yes,yes,yes,
+Bean Street,BS-3,ugc,taste,none,I did not expect this from a subscription,2026-03-01,yes,no,yes,
+Hilltop Roasters,HR-1,demo,ritual,free grinder over $60,Watch this pour-over in 40 seconds,2026-01-20,yes,yes,no,long runner
+Hilltop Roasters,HR-2,static,price,free grinder over $60,Free grinder this week,2026-04-10,yes,yes,yes,
+Hilltop Roasters,HR-3,comparison,cost per cup,none,Your cafe habit costs $1300 a year,2026-02-25,yes,no,yes,
+Morning Co,MC-1,ugc,convenience,trial pack,Coffee that shows up before you run out,2026-03-18,yes,yes,yes,
+Morning Co,MC-2,founder,origin,none,We visited the farm,2026-04-12,no,no,no,stopped
+Morning Co,MC-3,demo,convenience,trial pack,One scoop. Done.,2026-02-01,yes,yes,yes,long runner

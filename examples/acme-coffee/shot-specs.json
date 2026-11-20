@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "lifestyle",
+    "aspect": "4:5",
+    "placement": "Meta feed",
+    "goal": "Show the starter bag as part of a rushed weekday morning.",
+    "situation": "a parent making coffee at 6am before the school run",
+    "product": {
+      "name": "Acme Coffee starter bag",
+      "description": "kraft paper stand-up bag, matte black label, one-way valve near the top",
+      "label_text": "ACME COFFEE / HOUSE BLEND / 250 g",
+      "size": "20 cm tall and 13 cm wide",
+      "scale_reference": "a paperback book standing up",
+      "reference_photo": true
+    },
+    "subject": "the bag standing next to a kettle and a packed lunchbox on a kitchen counter, one hand pouring water",
+    "light": "low early-morning window light from the left",
+    "setting": "lived-in family kitchen, a little messy",
+    "brand_cues": "warm kraft and black palette, no other brands visible",
+    "keep_clear": "top 15% and bottom 20%",
+    "do_not_invent": ["latte art", "a second bag"]
+  },
+  {
+    "mode": "ugc-selfie",
+    "aspect": "9:16",
+    "placement": "Reels and Stories",
+    "product": {
+      "name": "Acme Coffee starter bag",
+      "description": "kraft paper stand-up bag, matte black label",
+      "size": "20 cm tall",
+      "scale_reference": "a phone and a half"
+    },
+    "subject": "a person in their 30s holding the bag up to the phone camera in a small apartment kitchen",
+    "camera": "front phone camera, arm's length, slight wide-angle distortion",
+    "light": "mixed indoor light",
+    "keep_clear": "top 14% and bottom 35%"
+  }
+]

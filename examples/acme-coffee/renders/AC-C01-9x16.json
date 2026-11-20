@@ -1,0 +1,54 @@
+{
+  "image": "AC-C01-9x16.png",
+  "format": "9x16",
+  "canvas": {
+    "w": 1080,
+    "h": 1920
+  },
+  "font": {
+    "family": "Georgia",
+    "loaded": true
+  },
+  "boxes": [
+    {
+      "name": "fact",
+      "x": 90,
+      "y": 300,
+      "w": 840,
+      "h": 77,
+      "text": "ROASTED ON MONDAY, AT YOUR DOOR BY THURSDAY"
+    },
+    {
+      "name": "headline",
+      "x": 90,
+      "y": 405,
+      "w": 840,
+      "h": 290,
+      "text": "Your 6am coffee, without the 6am queue"
+    },
+    {
+      "name": "sub",
+      "x": 90,
+      "y": 723,
+      "w": 520,
+      "h": 148,
+      "text": "A 250 g starter bag of the house blend. Grind size picked for your machine."
+    },
+    {
+      "name": "cta",
+      "x": 90,
+      "y": 899,
+      "w": 422,
+      "h": 80,
+      "text": "Try the starter bag"
+    },
+    {
+      "name": "product",
+      "x": 600,
+      "y": 900,
+      "w": 220,
+      "h": 330,
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  One template, two formats. render_pair.py fills the double-brace placeholders from a copy JSON,
+  then renders it at 1080x1920 (class f-9x16) and 1080x1350 (class f-4x5).
+  Every element with data-check is measured and written to the manifest, so
+  safe_zone_check.py can test it against the placement's safe zone and for overlaps.
+  data-font on <html> names the font that must really load; render_pair.py fails if it falls back.
+  Text sits in one flex column, so a line that wraps pushes the next block down instead of overlapping it.
+-->
+<html lang="en" data-font="Georgia">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg: #F4EFE6; --ink: #1E1A16; --accent: #B4532A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; background: var(--bg); color: var(--ink);
+               font-family: "Georgia", Georgia, serif; overflow: hidden; }
+  body.f-9x16 { height: 1920px; }
+  body.f-4x5  { height: 1350px; }
+  .stack { position: absolute; left: 90px; right: 150px; display: flex; flex-direction: column; gap: 28px; }
+  .fact { font-weight: 600; font-size: 32px; line-height: 1.2; letter-spacing: .02em;
+          text-transform: uppercase; color: var(--accent); }
+  .headline { font-weight: 700; line-height: 1.05; }
+  .sub { font-size: 38px; line-height: 1.3; opacity: .85; }
+  .cta { align-self: flex-start; padding: 22px 40px; border-radius: 999px; background: var(--accent);
+         color: var(--bg); font-weight: 700; font-size: 36px; line-height: 1; }
+  .product { position: absolute; object-fit: contain; }
+  /* 9:16: everything between y 300 and y 1240 so it clears the Reels and Stories overlays */
+  .f-9x16 .stack    { top: 300px; }
+  .f-9x16 .headline { font-size: 92px; }
+  .f-9x16 .product  { top: 900px; left: 600px; height: 330px; }
+  .f-9x16 .stack .sub { max-width: 520px; }
+  /* 4:5: feed has no overlay, keep about 60px margins */
+  .f-4x5 .stack     { top: 80px; right: 90px; }
+  .f-4x5 .headline  { font-size: 84px; }
+  .f-4x5 .sub       { max-width: 520px; }
+  .f-4x5 .product   { top: 700px; left: 640px; height: 560px; }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="fact" data-check="fact">Roasted on Monday, at your door by Thursday</div>
+    <div class="headline" data-check="headline">Your 6am coffee, without the 6am queue</div>
+    <div class="sub" data-check="sub">A 250 g starter bag of the house blend. Grind size picked for your machine.</div>
+    <div class="cta" data-check="cta">Try the starter bag</div>
+  </div>
+  <img class="product" data-check="product" src="../creative/bag.png" alt="">
+</body>
+</html>

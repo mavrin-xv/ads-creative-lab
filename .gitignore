@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.local.json
+# real exports hold customer data: keep them out of git
+exports/
+*-real.csv
+.DS_Store

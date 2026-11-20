@@ -1,0 +1,18 @@
+{
+  "event_name": "Purchase",
+  "order_id": "AC1042",
+  "event_id": "order_AC1042",
+  "event_source_url": "https://acme-coffee.example/checkout/thank-you",
+  "ph": "+1 (555) 010-4242",
+  "fn": "Dana",
+  "country": "US",
+  "external_id": "cust_7781",
+  "client_ip_address": "2001:db8::10",
+  "client_user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)",
+  "fbp": "fb.1.1774000000000.1234567890",
+  "fbc": "fb.1.1774000000000.IwAR-example-click-id",
+  "value": 36.00,
+  "currency": "USD",
+  "content_ids": ["starter-bag-250g"],
+  "content_type": "product"
+}

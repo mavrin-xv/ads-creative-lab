@@ -1,0 +1,15 @@
+{
+  "name": "ads-creative-lab",
+  "plugins": [
+    {
+      "name": "ads-creative-lab",
+      "source": "./",
+      "description": "A paid-social creative loop for small brands as agent skills: competitor scan, scored and deduplicated concepts, 9:16 and 4:5 statics checked against safe zones, product photo prompts, a launch built paused, Meta CAPI dedup, a rules-first readout and a pause test.",
+      "version": "0.1.0"
+    }
+  ],
+  "owner": {
+    "name": "Artem Mavrin",
+    "url": "https://github.com/mavrin-xv"
+  }
+}
