@@ -39,6 +39,8 @@ python3 scripts/test_budget.py --cells 6 --cpa 25 --daily 60 --days 14
 
 The minimum test budget is cells x 2 x target CPA: each cell needs to be able to spend about two CPAs before you can tell anything. The script also prints how many days the daily budget needs, the kill threshold per cell, and how many live ads the budget can feed. If the days exceed the window, cut cells, do not shrink the bar. Sample: `examples/acme-coffee/outputs/test-budget.md`. Why 2.5 CPA for the kill: if a cell were truly on target, zero purchases after spending 2.5 CPAs happens only about 8% of the time.
 
+These thresholds are defaults. `--config` (copy `templates/ads-config.example.json`) replaces the window, the kill multiple, the winner bar and the CPAs per cell with your own; see `docs/build-your-own-canon.md` in the pack repo.
+
 Live ads per ad set by daily budget (a working default, also printed by the script): under 50, 3 to 6 live and 2 to 3 new concepts every two weeks; 50 to 150, 6 to 10 live and 3 to 5 new a week; above 150, weekly launches. Too many ads on a small budget means most never get spend. Purchases can land about 72 hours late, so never judge a day-1 cell.
 
 ## Step 3: structure

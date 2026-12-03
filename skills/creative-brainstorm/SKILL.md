@@ -45,6 +45,8 @@ Pick up to three: product truth (what it really does), human truth (the situatio
 ### 5. Generate without judging
 Use at least 6 different exercises from `references/exercises-techniques.md`, plus techniques, angles and hook frames from `references/angles-hooks.md`. Produce 2 to 3 times the number of concepts requested. Tag each raw idea with segment, motive, belief shift, mechanism and proof. Do not score while generating.
 
+The shipped angles, hook frames and exercises are an example bank. Once the brand has its own results, replace them with frames taken from its own winning ads: see `docs/build-your-own-canon.md` in the pack repo.
+
 ### 6. Write concepts as JSON
 One object per concept in the schema of `templates/concepts.example.json` (fields explained in `references/concept-schema.md`). Every concept has `why_lose`: one concrete reason it could fail, with the fix.
 
@@ -54,6 +56,8 @@ Run the scorer:
 ```bash
 python3 scripts/score_concepts.py concepts.json --bank concept-bank.json --top 10
 ```
+
+The score weights and portfolio minimums are defaults. Pass your own with `--config` (copy `templates/ads-config.example.json`).
 
 It applies the hard gates (product role, claim status, proof, not copied, producible, landing match, segment named, known format), the weighted score out of 100, the novelty test against each other and the bank (4 of motive, belief, mechanism, proof equal = duplicate; 3 equal = iteration), and the portfolio check. Fix or cut what fails. For a large run, give the JSON to a fresh reviewer agent with no access to your reasoning and ask it to score blind.
 

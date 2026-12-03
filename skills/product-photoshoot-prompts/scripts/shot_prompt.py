@@ -21,6 +21,11 @@ Usage:
   python3 shot_prompt.py spec.json --format json
   python3 shot_prompt.py spec.json --format midjourney
   python3 shot_prompt.py --list-modes
+  python3 shot_prompt.py spec.json --config ads-config.json
+
+--config reads a JSON file (see templates/ads-config.example.json). Its shot_modes key,
+{"mode-name": {"goal": "...", "composition": "..."}}, replaces the whole mode list above
+with your own. Without it the ten modes above apply.
 
 Standard library only, no network. Exit code 1 when a required field is missing.
 """
@@ -52,6 +57,25 @@ MODES = {
 }
 ASPECTS = ["1:1", "4:5", "5:4", "3:4", "4:3", "2:3", "3:2", "9:16", "16:9"]
 REQUIRED = ["product", "mode", "aspect"]
+
+
+def load_modes(path):
+    """Optional JSON config; shot_modes replaces MODES. Other keys are ignored."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    except (OSError, ValueError) as e:
+        sys.exit(f"cannot read config {path}: {e}")
+    if not isinstance(cfg, dict):
+        sys.exit(f"cannot read config {path}: top level must be a JSON object")
+    modes = cfg.get("shot_modes")
+    if modes is None:
+        return None
+    if not isinstance(modes, dict) or not modes or not all(
+            isinstance(m, dict) and isinstance(m.get("goal"), str) and isinstance(m.get("composition"), str)
+            for m in modes.values()):
+        sys.exit("config: shot_modes must map each mode name to {\"goal\": text, \"composition\": text}")
+    return {k: (m["goal"], m["composition"]) for k, m in modes.items()}
 
 
 def build(spec):
@@ -126,7 +150,13 @@ def main():
     ap.add_argument("spec", nargs="?", help="shot spec JSON")
     ap.add_argument("--format", choices=["plain", "json", "midjourney"], default="plain")
     ap.add_argument("--list-modes", action="store_true")
+    ap.add_argument("--config", help="JSON config; its shot_modes key replaces the built-in modes")
     a = ap.parse_args()
+    if a.config:
+        modes = load_modes(a.config)
+        if modes:
+            global MODES
+            MODES = modes
     if a.list_modes:
         for k, (g, c) in MODES.items():
             print(f"{k:14} {g}")

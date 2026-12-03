@@ -1,0 +1,65 @@
+{
+  "_comment": "Optional config for score_concepts.py, readout.py, test_budget.py and shot_prompt.py. Copy it, change the numbers, pass it with --config PATH. These values are the built-in defaults, so running with this file unchanged gives the same output as running with no config. An explicit CLI flag (--kill-at, --days) wins over this file. Unknown keys are ignored. How to derive your own numbers: docs/build-your-own-canon.md.",
+  "score_weights": {
+    "relevance": 20,
+    "proof": 20,
+    "clarity": 15,
+    "distinct": 15,
+    "brand_link": 10,
+    "hook": 10,
+    "feasible": 10
+  },
+  "novelty_keys": ["motive", "belief_shift", "mechanism", "proof"],
+  "min_formats": 4,
+  "min_motives": 3,
+  "kill_at": 2.5,
+  "kill_cpa_multiple": 2.5,
+  "winner_min_purchases": 3,
+  "keep_cpa_multiple": 1.5,
+  "fatigue_freq_up": 0.2,
+  "fatigue_ctr_ratio": 0.85,
+  "test_days": 14,
+  "min_budget_cpas_per_cell": 2,
+  "shot_modes": {
+    "packshot": {
+      "goal": "Clean product photo for a shop page or a static ad.",
+      "composition": "product alone, centred, seamless background, soft shadow under it"
+    },
+    "lifestyle": {
+      "goal": "Product in the place and moment it is really used.",
+      "composition": "product in a real setting with signs of the use moment, product sharp, setting slightly soft"
+    },
+    "in-hand": {
+      "goal": "Product held by a person, to show size and the use moment.",
+      "composition": "one hand holding the product at a natural angle, face out of frame or out of focus"
+    },
+    "flat-lay": {
+      "goal": "Top-down arrangement of the product with what goes with it.",
+      "composition": "overhead, product plus 3 to 5 related objects, generous negative space for text"
+    },
+    "hero-banner": {
+      "goal": "Wide image with empty space for a headline.",
+      "composition": "product on one third of the frame, the other two thirds calm and empty for copy"
+    },
+    "ugc-selfie": {
+      "goal": "Looks shot on a phone by a customer, for native-looking placements.",
+      "composition": "handheld phone framing, imperfect light, real home or street setting, no studio polish"
+    },
+    "macro-detail": {
+      "goal": "Close-up of texture, material or one feature.",
+      "composition": "very close framing on one detail of the product, shallow depth of field"
+    },
+    "seasonal": {
+      "goal": "Product inside a season or holiday scene.",
+      "composition": "seasonal props around the product, product still the clear subject"
+    },
+    "model-wearing": {
+      "goal": "Product worn or used by a model.",
+      "composition": "one person wearing or using the product, product placement and fit visible"
+    },
+    "concept": {
+      "goal": "Surreal or symbolic scene built around the product idea.",
+      "composition": "a single clear visual metaphor, product recognisable and in its real proportions"
+    }
+  }
+}

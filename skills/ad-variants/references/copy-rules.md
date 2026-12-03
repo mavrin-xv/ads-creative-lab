@@ -1,5 +1,7 @@
 # Copy rules for ad creatives
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 ## On the image
 
 - **One hard fact.** A specific, checkable line from the claims ledger: "Roasted on Monday, at your door by Thursday". Not "premium quality".

@@ -50,6 +50,8 @@ Fill `templates/creative-brief.md` with the user. Required: what is sold, to who
 
 `scripts` in `ad-results-readout` apply these rules to an export, so the call is the same every round.
 
+The numbers above are shipped defaults, not laws. The kill multiple and the winner bar live in one JSON config (copy `templates/ads-config.example.json`) that `readout.py` and `test_budget.py` read with `--config`; when the config and this list disagree, the config wins. The hands-off days and the 20% budget step are not in the config: edit them in this list. How to derive them from your own exports and margin: see `docs/build-your-own-canon.md` in the pack repo.
+
 ## Closing a round
 
 1. Write the verdict per cell into the test card.

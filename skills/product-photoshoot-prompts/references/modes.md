@@ -1,5 +1,8 @@
 # Shot modes
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+> The goal and composition the script uses come from `shot_modes` in a JSON config passed with `--config` (`templates/ads-config.example.json`); the table below describes the defaults.
+
 | Mode | Use it for | Composition default | Watch out for |
 |---|---|---|---|
 | `packshot` | Shop page, clean static ad | Product centred, plain or gradient background, soft shadow | Model "fixing" the label or the shape |

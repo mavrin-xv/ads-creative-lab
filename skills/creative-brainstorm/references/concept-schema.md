@@ -1,5 +1,8 @@
 # Concept schema and scoring
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+> The weights the script uses come from `score_weights` in a JSON config passed with `--config` (`templates/ads-config.example.json`); the table below describes the defaults.
+
 `scripts/score_concepts.py` reads a JSON list of concepts. A full example: `templates/concepts.example.json`.
 
 ## Fields

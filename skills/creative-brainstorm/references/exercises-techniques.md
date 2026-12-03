@@ -1,5 +1,7 @@
 # Exercises and techniques
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 Tools for widening the idea field. None of them is a proven winner; each needs a real product truth, a motive and proof.
 
 ## Keep generation and critique apart

@@ -11,11 +11,13 @@ Most broken statics fail the same way: a headline under the reels caption, a fal
 
 - A concept from `creative-brainstorm` with the hook, the fact line and the CTA.
 - A copy file in JSON. Example: `examples/acme-coffee/creative/AC-C01.copy.json` with `fact`, `headline`, `sub`, `cta`, `product_img`, `font`, `bg`, `ink`, `accent`.
-- A real product cutout (PNG with transparency). Never a generated product. For scenes see `product-photoshoot-prompts`.
+- A real product cutout (PNG with transparency). Never a generated product. In the shipped 4:5 layout the product box is 560 px high from x 640, so an image wider than 7:10 (width to height) runs past the right edge and the feed check fails; crop it or lower `--product-left-4x5` in the template. For scenes see `product-photoshoot-prompts`.
 
 ## Procedure
 
 1. **Copy rules first.** One hard fact per creative, from the claims ledger. Headline under about 8 words. One CTA. Details in `references/copy-rules.md`.
+
+   The shipped copy rules and the layout in `assets/template.html` are one example look. The whole look is the `:root` token block at the top of the template; how to fill it from a reference ad or a URL, and how to write your own copy rules: see `docs/build-your-own-canon.md` in the pack repo.
 2. **Render the pair:**
    ```bash
    python3 scripts/render_pair.py assets/template.html examples/acme-coffee/creative/AC-C01.copy.json --out renders --name AC-C01

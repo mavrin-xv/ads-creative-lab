@@ -11,30 +11,73 @@
 <head>
 <meta charset="utf-8">
 <style>
-  :root { --bg: #F4EFE6; --ink: #1E1A16; --accent: #B4532A; }
+  /* The look lives in this one block. Colours and the font name come from the copy JSON;
+     everything else is a token you edit here. Layout rules below only reference tokens.
+     How to fill it from a reference: docs/build-your-own-canon.md in the pack repo. */
+  :root {
+    /* colour */
+    --bg: #F4EFE6;                  /* background */
+    --ink: #1E1A16;                /* text */
+    --accent: #B4532A;          /* accent: fact line and CTA fill */
+    --surface: var(--accent);      /* CTA fill */
+    --on-surface: var(--bg);       /* CTA text */
+    --muted-opacity: .85;          /* sub line: text colour at this opacity */
+    --border: 0px solid var(--ink);/* CTA outline, off by default */
+    /* type */
+    --font: "Georgia", Georgia, serif;
+    --font-fact: var(--font);
+    --base-size: 38px;             /* sub line */
+    --fact-size: 32px;
+    --cta-size: 36px;
+    --headline-size-9x16: 92px;
+    --headline-size-4x5: 84px;
+    --headline-weight: 700;
+    --headline-leading: 1.05;
+    --fact-weight: 600;
+    --fact-tracking: .02em;
+    --fact-case: uppercase;
+    /* shape and spacing */
+    --radius: 999px;               /* CTA corner */
+    --space: 28px;                 /* gap between text blocks */
+    --cta-pad: 22px 40px;
+    --margin-left: 90px;
+    --margin-right-9x16: 150px;    /* clears the Reels action column */
+    --margin-right-4x5: 90px;
+    --stack-top-9x16: 300px;
+    --stack-top-4x5: 80px;
+    --sub-max: 520px;
+    /* product image box */
+    --product-top-9x16: 900px;  --product-left-9x16: 600px;  --product-height-9x16: 330px;
+    --product-top-4x5: 700px;   --product-left-4x5: 640px;   --product-height-4x5: 560px;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; background: var(--bg); color: var(--ink);
-               font-family: "Georgia", Georgia, serif; overflow: hidden; }
+               font-family: var(--font); overflow: hidden; }
   body.f-9x16 { height: 1920px; }
   body.f-4x5  { height: 1350px; }
-  .stack { position: absolute; left: 90px; right: 150px; display: flex; flex-direction: column; gap: 28px; }
-  .fact { font-weight: 600; font-size: 32px; line-height: 1.2; letter-spacing: .02em;
-          text-transform: uppercase; color: var(--accent); }
-  .headline { font-weight: 700; line-height: 1.05; }
-  .sub { font-size: 38px; line-height: 1.3; opacity: .85; }
-  .cta { align-self: flex-start; padding: 22px 40px; border-radius: 999px; background: var(--accent);
-         color: var(--bg); font-weight: 700; font-size: 36px; line-height: 1; }
+  .stack { position: absolute; left: var(--margin-left); right: var(--margin-right-9x16);
+           display: flex; flex-direction: column; gap: var(--space); }
+  .fact { font-family: var(--font-fact); font-weight: var(--fact-weight); font-size: var(--fact-size);
+          line-height: 1.2; letter-spacing: var(--fact-tracking);
+          text-transform: var(--fact-case); color: var(--accent); }
+  .headline { font-weight: var(--headline-weight); line-height: var(--headline-leading); }
+  .sub { font-size: var(--base-size); line-height: 1.3; opacity: var(--muted-opacity); }
+  .cta { align-self: flex-start; padding: var(--cta-pad); border-radius: var(--radius);
+         border: var(--border); background: var(--surface); color: var(--on-surface);
+         font-weight: 700; font-size: var(--cta-size); line-height: 1; }
   .product { position: absolute; object-fit: contain; }
   /* 9:16: everything between y 300 and y 1240 so it clears the Reels and Stories overlays */
-  .f-9x16 .stack    { top: 300px; }
-  .f-9x16 .headline { font-size: 92px; }
-  .f-9x16 .product  { top: 900px; left: 600px; height: 330px; }
-  .f-9x16 .stack .sub { max-width: 520px; }
+  .f-9x16 .stack    { top: var(--stack-top-9x16); }
+  .f-9x16 .headline { font-size: var(--headline-size-9x16); }
+  .f-9x16 .product  { top: var(--product-top-9x16); left: var(--product-left-9x16);
+                      height: var(--product-height-9x16); }
+  .f-9x16 .stack .sub { max-width: var(--sub-max); }
   /* 4:5: feed has no overlay, keep about 60px margins */
-  .f-4x5 .stack     { top: 80px; right: 90px; }
-  .f-4x5 .headline  { font-size: 84px; }
-  .f-4x5 .sub       { max-width: 520px; }
-  .f-4x5 .product   { top: 700px; left: 640px; height: 560px; }
+  .f-4x5 .stack     { top: var(--stack-top-4x5); right: var(--margin-right-4x5); }
+  .f-4x5 .headline  { font-size: var(--headline-size-4x5); }
+  .f-4x5 .sub       { max-width: var(--sub-max); }
+  .f-4x5 .product   { top: var(--product-top-4x5); left: var(--product-left-4x5);
+                      height: var(--product-height-4x5); }
 </style>
 </head>
 <body>

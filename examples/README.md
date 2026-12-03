@@ -11,7 +11,7 @@ Both businesses are invented. All rows, names, numbers and phone numbers are mad
 
 ```bash
 S=skills; E=examples/acme-coffee
-python3 $S/ad-library-scan/scripts/scan_summary.py summary $E/library-log.csv --ours $E/concepts.json --today 2026-04-01
+python3 $S/ad-library-scan/scripts/scan_summary.py summary $E/library-log.csv --ours $E/concepts.json --today 2026-04-20
 python3 $S/creative-brainstorm/scripts/score_concepts.py $E/concepts.json
 python3 $S/product-photoshoot-prompts/scripts/shot_prompt.py $E/shot-specs.json
 python3 $S/ad-variants/scripts/render_pair.py $S/ad-variants/assets/template.html $E/creative/AC-C01.copy.json --out $E/renders --name AC-C01

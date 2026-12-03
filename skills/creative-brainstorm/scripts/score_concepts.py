@@ -23,6 +23,10 @@ Usage:
   python3 score_concepts.py concepts.json
   python3 score_concepts.py concepts.json --bank concept-bank.json --top 6
   python3 score_concepts.py concepts.json --json > scored.json
+  python3 score_concepts.py concepts.json --config ads-config.json
+
+--config reads a JSON file (see templates/ads-config.example.json) with your own
+score_weights, novelty_keys, min_formats and min_motives. Without it the numbers above apply.
 
 Exit code: 0 when at least one concept passes the gates, 1 when none does, 2 on bad input.
 """
@@ -38,6 +42,24 @@ FORMATS = {"static", "carousel", "ugc", "founder", "demo", "testimonial", "nativ
            "comparison", "unboxing", "street-interview", "motion", "slideshow", "podcast-clip",
            "before-after", "listicle", "review-screenshot", "video"}
 NOVELTY_KEYS = ["motive", "belief_shift", "mechanism", "proof"]
+MIN_FORMATS = 4
+MIN_MOTIVES = 3
+
+
+def load_config(path):
+    """Optional JSON config (templates/ads-config.example.json). Unknown keys are ignored."""
+    if not path:
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    except (OSError, ValueError) as e:
+        print(f"cannot read config {path}: {e}", file=sys.stderr)
+        sys.exit(2)
+    if not isinstance(cfg, dict):
+        print(f"cannot read config {path}: top level must be a JSON object", file=sys.stderr)
+        sys.exit(2)
+    return cfg
 
 
 def norm(s):
@@ -93,7 +115,25 @@ def main():
     ap.add_argument("--bank", help="JSON list of concepts already run (same fields)")
     ap.add_argument("--top", type=int, default=0, help="only print the best N that pass the gates")
     ap.add_argument("--json", action="store_true", help="print machine-readable results")
+    ap.add_argument("--config", help="JSON config with your own weights and portfolio minimums")
     a = ap.parse_args()
+    global WEIGHTS, NOVELTY_KEYS
+    cfg = load_config(a.config)
+    w = cfg.get("score_weights")
+    if isinstance(w, dict) and w:
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in w.values()):
+            print("config: score_weights must map rating names to numbers", file=sys.stderr)
+            sys.exit(2)
+        WEIGHTS = dict(w)
+    nk = cfg.get("novelty_keys")
+    if isinstance(nk, list) and len(nk) >= 2:
+        NOVELTY_KEYS = [str(k) for k in nk]
+    def minimum(key, default):
+        v = cfg.get(key)
+        return v if isinstance(v, (int, float)) and not isinstance(v, bool) else default
+    min_formats = minimum("min_formats", MIN_FORMATS)
+    min_motives = minimum("min_motives", MIN_MOTIVES)
+    same, near = len(NOVELTY_KEYS), len(NOVELTY_KEYS) - 1
     try:
         concepts = json.load(open(a.concepts, encoding="utf-8"))
         bank = json.load(open(a.bank, encoding="utf-8")) if a.bank else []
@@ -113,11 +153,11 @@ def main():
             if j == i:
                 continue
             ov = overlap(c, o)
-            if ov == 4:
+            if ov == same:
                 dup_of.append(o.get("id") or f"#{j + 1}")
-            elif ov == 3:
+            elif ov == near:
                 variant_of.append(o.get("id") or f"#{j + 1}")
-        bank_hits = [b.get("id", "?") for b in bank if overlap(c, b) >= 3]
+        bank_hits = [b.get("id", "?") for b in bank if overlap(c, b) >= near]
         results.append({"id": cid, "title": c.get("title", ""), "format": c.get("format", ""),
                         "motive": c.get("motive", ""), "bucket": c.get("bucket", ""),
                         "score": s, "missing_ratings": missing, "gate_fails": gates(c),
@@ -131,10 +171,10 @@ def main():
     warnings = []
     fmts = Counter(norm(r["format"]) for r in passed)
     motives = Counter(norm(r["motive"]) for r in passed)
-    if len(fmts) < 4:
-        warnings.append(f"only {len(fmts)} formats among passing concepts (want 4 or more)")
-    if len(motives) < 3:
-        warnings.append(f"only {len(motives)} motives among passing concepts (want 3 or more)")
+    if len(fmts) < min_formats:
+        warnings.append(f"only {len(fmts)} formats among passing concepts (want {min_formats} or more)")
+    if len(motives) < min_motives:
+        warnings.append(f"only {len(motives)} motives among passing concepts (want {min_motives} or more)")
     if not any(norm(r["format"]) in ("native", "meme", "ugc", "review-screenshot") for r in passed):
         warnings.append("no native-looking piece (ugc, native, meme or review screenshot)")
     if not any(norm(r["format"]) in ("testimonial", "demo", "before-after", "comparison", "review-screenshot")

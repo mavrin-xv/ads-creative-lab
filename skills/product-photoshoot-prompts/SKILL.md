@@ -10,6 +10,8 @@ Generated product images go wrong in three ways: the product changes (new label,
 ## Procedure
 
 1. **Pick a mode.** `python3 scripts/shot_prompt.py --list-modes` prints all ten with their use. Mode details and when each one fits: `references/modes.md`.
+
+   The ten modes are a shipped example set. To replace them with modes from your own best product shots, put them under `shot_modes` in a JSON config (copy `templates/ads-config.example.json`) and pass `--config`; see `docs/build-your-own-canon.md` in the pack repo.
 2. **Write the spec** as JSON, one object per shot. Copy `examples/acme-coffee/shot-specs.json`. Required: `mode`, `aspect`, `product.name`, `product.description`, `product.size`, `product.scale_reference`. Strongly advised: `reference_photo: true` when you will attach a real product photo, `do_not_invent`, `keep_clear` for text space.
 3. **Generate the prompts:**
    ```bash

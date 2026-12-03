@@ -32,6 +32,12 @@ Usage:
   python3 readout.py ads-export.csv --target-cpa 25
   python3 readout.py ads-export.csv --target-cpa 25 --plan cells.txt --orders orders.csv
   python3 readout.py ads-export.csv --target-cpa 25 --json
+  python3 readout.py ads-export.csv --target-cpa 25 --config ads-config.json
+
+--config reads a JSON file (see templates/ads-config.example.json) with your own kill_at,
+kill_cpa_multiple, winner_min_purchases, keep_cpa_multiple, fatigue_freq_up and
+fatigue_ctr_ratio. An explicit --kill-at wins over the config; the config wins over the
+defaults named above.
 
 Exit code 0 on success, 2 on unreadable input.
 """
@@ -53,6 +59,33 @@ ROLES = {
     "frequency": ["frequency", "freq"],
 }
 ORDER_TIME = ["createdat", "orderdate", "date", "processedat", "paidat", "created", "time"]
+DEFAULTS = {"kill_at": 2.5, "kill_cpa_multiple": 2.5, "winner_min_purchases": 3,
+            "keep_cpa_multiple": 1.5, "fatigue_freq_up": 0.2, "fatigue_ctr_ratio": 0.85}
+
+
+def load_config(path):
+    """Optional JSON config (templates/ads-config.example.json). Unknown keys are ignored."""
+    if not path:
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    except (OSError, ValueError) as e:
+        print(f"cannot read config {path}: {e}", file=sys.stderr)
+        sys.exit(2)
+    if not isinstance(cfg, dict):
+        print(f"cannot read config {path}: top level must be a JSON object", file=sys.stderr)
+        sys.exit(2)
+    return cfg
+
+
+def settings(cfg):
+    out = dict(DEFAULTS)
+    for k in DEFAULTS:
+        v = cfg.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+            out[k] = v
+    return out
 
 
 def squash(s):
@@ -91,17 +124,18 @@ def day(v):
     return None
 
 
-def verdict(spend, purch, t, kill_at):
+def verdict(spend, purch, t, kill_at, rules=DEFAULTS):
     cpa = spend / purch if purch else None
+    min_p = rules["winner_min_purchases"]
     if spend < t:
         return "not tested yet"
     if purch == 0 and spend >= kill_at * t:
         return "kill"
-    if purch >= 3 and cpa > 2.5 * t:
+    if purch >= min_p and cpa > rules["kill_cpa_multiple"] * t:
         return "kill"
-    if purch >= 3 and cpa <= t:
+    if purch >= min_p and cpa <= t:
         return "winner"
-    if cpa is not None and cpa <= 1.5 * t:
+    if cpa is not None and cpa <= rules["keep_cpa_multiple"] * t:
         return "keep"
     return "watch"
 
@@ -110,7 +144,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("export", help="ad-level CSV export")
     ap.add_argument("--target-cpa", type=float, required=True)
-    ap.add_argument("--kill-at", type=float, default=2.5, help="CPAs spent with 0 purchases before kill (2.5)")
+    ap.add_argument("--kill-at", type=float, default=None, help="CPAs spent with 0 purchases before kill (2.5)")
+    ap.add_argument("--config", help="JSON config with your own thresholds")
     ap.add_argument("--cell-pattern", default=r"[A-Za-z0-9]+-C\d+",
                     help=r"regex that finds the cell ID in an ad name (default [A-Za-z0-9]+-C\d+)")
     ap.add_argument("--plan", help="text file of planned cell IDs, one per line")
@@ -120,6 +155,9 @@ def main():
         ap.add_argument(f"--{r}-col", dest=f"{r}_col")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+    rules = settings(load_config(a.config))
+    if a.kill_at is None:
+        a.kill_at = rules["kill_at"]
 
     try:
         rows = list(csv.DictReader(open(a.export, newline="", encoding="utf-8-sig")))
@@ -172,7 +210,7 @@ def main():
         report.append({"ad": name, "cell": cell, "spend": round(x["spend"], 2),
                        "share": round(100 * x["spend"] / total, 1), "purchases": int(x["purch"]),
                        "cpa": round(cpa, 2) if cpa else None, "ctr": round(ctr, 2) if ctr else None,
-                       "verdict": verdict(x["spend"], x["purch"], t, a.kill_at)})
+                       "verdict": verdict(x["spend"], x["purch"], t, a.kill_at, rules)})
         ds = sorted(x["days"])
         if len(ds) >= 6:
             def agg(keys):
@@ -183,7 +221,8 @@ def main():
                 fr = sum(x["days"][k]["freq"] for k in keys) / len(keys)
                 return {"ctr": c / i if i else 0, "cpa": s / p if p else float("inf"), "freq": fr}
             first, last = agg(ds[:3]), agg(ds[-3:])
-            if (last["freq"] >= first["freq"] + 0.2 and last["ctr"] < 0.85 * first["ctr"]
+            if (last["freq"] >= first["freq"] + rules["fatigue_freq_up"]
+                    and last["ctr"] < rules["fatigue_ctr_ratio"] * first["ctr"]
                     and last["cpa"] > first["cpa"]):
                 fatigue.append({"ad": name, "freq": (round(first["freq"], 2), round(last["freq"], 2)),
                                 "ctr": (round(100 * first["ctr"], 2), round(100 * last["ctr"], 2))})

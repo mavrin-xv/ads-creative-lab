@@ -17,10 +17,23 @@ git clone https://github.com/mavrin-xv/ads-creative-lab && cd ads-creative-lab
 ```
 
 <!-- install-notes:start -->
-Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/ads-creative-lab` and then `/plugin install ads-creative-lab@ads-creative-lab`. For Codex or another agent that reads `SKILL.md`, copy the folders under `skills/` into its skills directory. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
+Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/ads-creative-lab` and then `/plugin install ads-creative-lab@ads-creative-lab`. For Codex or another agent that reads `SKILL.md`, copy the folders under `skills/` into its skills directory (Codex CLI: `~/.codex/skills/`), then copy `templates/` into each copied skill folder, which is what `install.sh` does. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
 <!-- install-notes:end -->
 
 Then tell your agent: `make a new batch of ads for my shop` or `read this ads export` or `are my ads bringing sales at all?`
+
+## For agents: start here
+
+You were given this repository and asked to set it up for someone. The scripts need Python 3.8+. Rendering statics also needs Playwright with Chromium (`pip install playwright && python -m playwright install chromium`), and the contact sheet and `--overlay` need Pillow (`pip install pillow`). No keys are needed: `capi_event.py send` stays a dry run until the owner sets `META_PIXEL_ID` and `META_CAPI_TOKEN` and asks for `--live`.
+
+1. **Install** with `./install.sh` (or the manual copy above) and keep the clone. A command such as `python3 scripts/readout.py` in a `SKILL.md` runs the script inside that skill's installed folder, for example `python3 ~/.claude/skills/ad-results-readout/scripts/readout.py`, from the folder that holds the owner's files. Paths that start with `examples/` point into the clone; the installer does not copy them, so read them there as format samples.
+2. **Prove it works** by running the two Quick start commands below from the clone. The first must print `6 pass, 1 fail the gates`.
+3. **Read** `skills/ad-creative-loop/SKILL.md` first. It routes each request to the stage skill to read next.
+4. **Ask the owner** for: what is sold and to whom, the one action the ad should get, the target CPA or the order margin to compute it, the daily budget, the landing page, 3 to 6 competitors, the facts they can prove with a source, real product cutouts, and any past ads export.
+5. **Fill the slots** in their working folder: `brand-ads-playbook.md`, `creative-brief.md` and `test-card.md` from `templates/` in any installed skill folder, `concepts.json` shaped like `templates/concepts.example.json`, and an `ads-config.json` copied from `templates/ads-config.example.json` if their thresholds differ.
+6. **Check** with `score_concepts.py concepts.json` on their concepts, then `render_pair.py` and `safe_zone_check.py` on one of their statics. Nothing is launched or sent: building ads PAUSED and every live step need the owner's yes.
+
+To replace the shipped angles, hook frames, layout, score weights and thresholds with the owner's own, follow [docs/build-your-own-canon.md](docs/build-your-own-canon.md).
 
 ---
 
@@ -61,12 +74,12 @@ python3 skills/creative-brainstorm/scripts/score_concepts.py examples/acme-coffe
 ```
 
 ```
-## Concept scorecard (7 pass, 0 fail the gates)
+## Concept scorecard (6 pass, 1 fail the gates)
 
 | Rank | ID | Format | Motive | Score | Novelty |
 |---|---|---|---|---|---|
 | 1 | AC-C01 | static | save time | 86.0 | new |
-| 2 | AC-C02 | ugc | trust | 86.0 | new |
+| 2 | AC-C02 | ugc | trust | 86.0 | same concept as AC-C04 |
 ...
 ```
 
@@ -102,18 +115,25 @@ Every other script's output is in [examples/acme-coffee/outputs/](examples/acme-
 
 Each stage writes a file the next one reads: the brief, `library-log.csv`, `concepts.json` and the concept bank, renders with manifests, the test card, the export. Results flow back into the playbook, so round two starts from what round one learned.
 
+## Make it yours
+
+The angles, hook frames, copy rules, shot modes, ad layout, score weights and kill thresholds in this pack are a shipped example from one way of working. The scripts, gates and stages are the part to keep. [docs/build-your-own-canon.md](docs/build-your-own-canon.md) shows how to replace each example with your own: a hook bank from your top ads, a layout from a reference screenshot, thresholds from your own exports and margin.
+
 ## Configure
 
 | Setting | Where | Default |
 |---|---|---|
 | Target CPA, kill multiple | `--target-cpa`, `--kill-at` on `readout.py` and `test_budget.py` | kill at 2.5 x CPA with 0 purchases |
-| Score weights and novelty keys | top of `score_concepts.py` | relevance 20, proof 20, clarity 15, distinct 15, brand 10, hook 10, feasible 10 |
+| All test thresholds in one file | `--config ads-config.json` on `readout.py` and `test_budget.py` (copy `templates/ads-config.example.json`) | kill 2.5 x CPA, winner 3 purchases, keep 1.5 x CPA, window 14 days |
+| Score weights and novelty keys | `--config` on `score_concepts.py`, keys `score_weights`, `novelty_keys`, `min_formats`, `min_motives` | relevance 20, proof 20, clarity 15, distinct 15, brand 10, hook 10, feasible 10 |
+| Shot modes | `--config` on `shot_prompt.py`, key `shot_modes` (replaces the whole list) | ten modes, listed by `--list-modes` |
 | Safe zones | `safe_zone_check.py --preset` or `--zone` | `reels-9x16` |
 | Graph API version | env `META_GRAPH_VERSION` | v25.0 (check `meta-facts.md`) |
 | CAPI credentials | env `META_PIXEL_ID`, `META_CAPI_TOKEN` | unset: `send` stays a dry run |
+| Ad look | the `:root` token block in `skills/ad-variants/assets/template.html`; colours and font per ad in the copy JSON | one serif layout |
 | Your brand | `templates/brand-ads-playbook.md` | blank template |
 
-Install without the script: copy the folders in `skills/` to `~/.claude/skills/` (or your agent's skills folder).
+Install without the script: copy the folders in `skills/` to `~/.claude/skills/` (or your agent's skills folder), then copy `templates/` into each of them.
 
 ## Honest limits
 

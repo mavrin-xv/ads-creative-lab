@@ -31,6 +31,8 @@ A readout goes wrong when the rule is made up after looking at the numbers. "Thi
    | keep | CPA at or under 1.5 x T | Leave it running |
    | watch | anything else | Check again in 3 days |
 
+   The multiples in this table are the defaults. With `--config` (copy `templates/ads-config.example.json`) the script uses your numbers instead; see `docs/build-your-own-canon.md` in the pack repo for how to set them.
+
 4. **Read the account checks:**
    - **Spend concentration:** one ad with 90% or more of spend means the rest are untested, not losers.
    - **Unmapped spend:** ads without a cell ID teach nothing. Rename before the next round.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# ads-creative-lab installer: copies the nine skills into Claude Code.
+# ads-creative-lab installer: copies the nine skills into Claude Code,
+# each with a copy of templates/ so the template paths in the skills resolve.
 #
 #   ./install.sh             into ~/.claude/skills (all projects)
 #   ./install.sh --project   into ./.claude/skills (this project only)
@@ -13,7 +14,7 @@ DEST="$HOME/.claude"
 while [ $# -gt 0 ]; do
   case "$1" in
     --project) DEST="$(pwd)/.claude" ;;
-    -h|--help) sed -n 2,8p "$0"; exit 0 ;;
+    -h|--help) sed -n 2,9p "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
   shift
@@ -36,6 +37,7 @@ for s in "$HERE"/skills/*/; do
     warn "backed up existing $name"
   fi
   cp -R "$s" "$DEST/skills/$name"
+  cp -R "$HERE/templates" "$DEST/skills/$name/"
   find "$DEST/skills/$name" -name __pycache__ -type d -prune -exec rm -r {} + 2>/dev/null || true
   say "installed skill $name"
 done

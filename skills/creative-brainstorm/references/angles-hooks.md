@@ -1,5 +1,7 @@
 # Angles, motives and hook frames
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 ## Twenty angles
 
 1. **Time:** what the person does instead of the chore.
